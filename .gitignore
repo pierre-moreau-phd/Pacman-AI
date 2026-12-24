@@ -5,8 +5,9 @@ __pycache__/
 venv/
 # artefacts régénérables (modèles, audio, vidéos) — train.py / build.py / voiceover.py
 runs/*
-# on garde l'image poster pour le README
-!runs/poster.png
+# on garde les résultats chiffrés cités dans le README
+!runs/stages.json
+!runs/curve.json
 
 # --- regles communes aux projets video ---
 # Python
