@@ -7,7 +7,7 @@
   MASTER  modèle final : super-gomme puis chasse aux fantômes (le payoff émergent)
   CTA     carton de fin (vrais chiffres) + boucle de rewatch
 
-Toutes les cartes sont des OVERLAYS sur le jeu assombri (règle playbook).
+Toutes les cartes sont des OVERLAYS sur le jeu assombri (règle de la lib studio).
 
     python build.py        # -> runs/final_{tiktok,youtube_shorts}.mp4
 """
@@ -24,7 +24,10 @@ import torch
 from stable_baselines3 import DQN
 
 import sys as _sys
-_sys.path.insert(0, os.path.expanduser("~/Projets/videos/tiktok-ia-playbook"))
+# Lib de montage « studio » (dépôt séparé) : chemin via STUDIO_PATH,
+# sinon dossier voisin ../tiktok-ia-playbook.
+_sys.path.insert(0, os.environ.get("STUDIO_PATH", os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "tiktok-ia-playbook")))
 import studio
 from studio import music
 
@@ -366,7 +369,7 @@ def main():
     # ---- audio (voix + musique duckée + sfx) + export multi-plateforme ----
     audio = m.assemble_audio(ORDER, music_make=music.make, sfx=sfx_events)
     # métadonnées : titre court mot-clé-en-tête (Shorts), caption hook avant→après
-    # (TikTok), hashtags resserrés mix large+niche. Voir studio/TITLES.md.
+    # (TikTok), hashtags resserrés mix large+niche.
     meta = dict(
         title="Une IA apprend Pac-Man toute seule",
         description=(

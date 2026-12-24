@@ -3,7 +3,7 @@
 Labyrinthe bleu électrique, gommes chaudes, héros jaune à bouche animée, quatre
 fantômes colorés (bleus quand effrayés). HUD score type borne d'arcade + cartes
 graphiques (présentation des fantômes, courbe d'apprentissage, carton de fin).
-Toutes les cartes sont des OVERLAYS sur le jeu assombri (règle playbook).
+Toutes les cartes sont des OVERLAYS sur le jeu assombri (règle de la lib studio).
 
     python render.py --smoke        # agent glouton scripté : valide le rendu
     python render.py --random       # agent aléatoire : test brut de l'environnement
@@ -23,7 +23,10 @@ import pygame.gfxdraw as gfx
 import env as E
 
 import sys as _sys
-_sys.path.insert(0, os.path.expanduser("~/Projets/videos/tiktok-ia-playbook"))
+# Lib de montage « studio » (dépôt séparé) : chemin via STUDIO_PATH,
+# sinon dossier voisin ../tiktok-ia-playbook.
+_sys.path.insert(0, os.environ.get("STUDIO_PATH", os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "tiktok-ia-playbook")))
 from studio import overlays as O, scene          # moteur d'habillage partagé
 
 W_PX, H_PX, FPS = 1080, 1920, 30

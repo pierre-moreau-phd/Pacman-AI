@@ -11,11 +11,10 @@ Règles studio (studio/README.md) : phrases <=12 mots, chiffres en toutes lettre
 pas d'em-dash, on dit « intelligence artificielle » (jamais le sigle « IA ») dans
 la voix, pas de monosyllabe isolé. ANTI LETTRES MUETTES : mots finissant sur une
 voyelle / un son prononcé (partie, embuscade, piège, fantômes, secondes, domine,
-labyrinthe). cf [[reference_tiktok_playbook]].
+labyrinthe).
 
-Génération :
-    COQUI_TOS_AGREED=1 ~/Projets/videos/AI-Dream/.venv/bin/python \
-        ~/Projets/videos/tiktok-ia-playbook/studio/tts.py --config voiceover.py --out runs/voice --force
+Génération (STUDIO = dossier de la lib studio, environnement avec Coqui TTS) :
+    COQUI_TOS_AGREED=1 python $STUDIO/studio/tts.py --config voiceover.py --out runs/voice --force
 """
 
 SEGMENTS = [
